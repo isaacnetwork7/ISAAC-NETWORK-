@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Bilingual Portal | தமிழ் & English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050814;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent-1: #00f2fe;
+      --accent-2: #4facfe;
+      --accent-3: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', 'Noto Sans Tamil', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated 8K-style Ambient Aurora Effects */
+    .bg-effects {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0f172a 0%, #050814 70%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      background: linear-gradient(135deg, var(--accent-3), #ec4899);
+      bottom: -150px;
+      right: -120px;
+      animation-delay: -6s;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.12); }
+    }
+
+    /* Glassmorphism Utility */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 172, 254, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 242, 254, 0.12);
+    }
+
+    /* Top Live Digital Ticker + Navigation */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      max-width: 1220px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 14px var(--accent-1);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-1);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--accent-1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      border: none;
+      box-shadow: 0 8px 24px rgba(79, 172, 254, 0.3);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1220px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    /* Hero + Live Clock Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+
+    .hero-card {
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      color: var(--accent-1);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.18;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #cbd5e1, var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+    }
+
+    /* Live Digital Clock Card */
+    .clock-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(79, 172, 254, 0.14), rgba(168, 85, 247, 0.1));
+    }
+
+    .clock-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--accent-1);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .digital-time {
+      font-size: clamp(2.1rem, 3.5vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 24px rgba(0, 242, 254, 0.4);
+    }
+
+    .digital-date {
+      margin-top: 8px;
+      font-size: 1rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .live-status {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .live-status span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Section Titles */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Personal Profile & Live Data Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card-pad {
+      padding: 28px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #050814;
+      flex-shrink: 0;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
+    }
+
+    .info-item strong {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Educational System Cards */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .edu-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edu-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(79, 172, 254, 0.16);
+      border: 1px solid rgba(79, 172, 254, 0.3);
+    }
+
+    .edu-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .edu-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .stat-pill {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-1);
+    }
+
+    /* Live Feed / Notice Items */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feed-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent-1);
+    }
+
+    .feed-item small {
+      color: var(--accent-1);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Edit Mode Highlight */
+    body.edit-mode [data-edit] {
+      outline: 1.5px dashed var(--accent-1);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    .edit-banner {
+      display: none;
+      text-align: center;
+      padding: 10px;
+      background: rgba(0, 242, 254, 0.16);
+      border: 1px solid var(--accent-1);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    body.edit-mode .edit-banner {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <nav class="navbar glass-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="t-brand" data-edit="brand">DIGITAL PORTAL</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#home" id="t-navHome">Home</a>
+        <a href="#personal" id="t-navPersonal">Personal</a>
+        <a href="#education" id="t-navEdu">Education</a>
+        <a href="#live" id="t-navLive">Live Data</a>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="langBtn" onclick="toggleLanguage()">தமிழ்</button>
+        <button class="btn" id="editBtn" onclick="toggleEditMode()">✏️ Edit</button>
+        <button class="btn" id="resetBtn" onclick="resetEdits()" style="display:none;">↺ Reset</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="edit-banner" id="editBanner">
+      ✏️ <strong>Manual Edit Mode Active:</strong> Click any highlighted text below to edit directly. Click <strong>Save</strong> when done!
+    </div>
+
+    <!-- HERO + LIVE DIGITAL CLOCK -->
+    <section id="home" class="hero-grid">
+      <div class="glass-card hero-card">
+        <div class="badge" id="t-badge" data-edit="badge">✨ Ultra-HD Digital Platform</div>
+        <h1 id="t-heroTitle" data-edit="heroTitle">Welcome to Our Next-Gen Educational & Personal Portal</h1>
+        <p class="subtitle" id="t-heroSubtitle" data-edit="heroSubtitle">
+          A high-speed, bilingual Tamil & English digital platform built for live educational updates, personal data management, and real-time digital tracking.
+        </p>
+      </div>
+
+      <div class="glass-card clock-card">
+        <div class="clock-label" id="t-clockLabel">LIVE DIGITAL TIME & DATE</div>
+        <div class="digital-time" id="liveClock">00:00:00 AM</div>
+        <div class="digital-date" id="liveDate">Loading date...</div>
+        <div class="live-status">
+          <span></span>
+          <div id="t-liveBadge">SYSTEM ONLINE • LIVE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL DATA & LIVE DATA -->
+    <section id="personal" class="two-col">
+      <div class="glass-card card-pad">
+        <div class="section-header">
+          <div>
+            <h2 id="t-personalHeading">Personal Profile</h2>
+            <p id="t-personalSub">Verified personal information & contact</p>
+          </div>
+        </div>
+
+        <div class="profile-row">
+          <div class="avatar" id="t-avatar" data-edit="avatar">SP</div>
+          <div>
+            <h3 id="t-profileName" data-edit="profileName">Your Name Here</h3>
+            <p style="color: var(--accent-1); font-size:0.95rem;" id="t-profileRole" data-edit="profileRole">Educator & Digital Creator</p>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item">
+            <strong id="t-lblLocation">Location</strong>
+            <span id="t-location" data-edit="location">Tamil Nadu, India</span>
+          </div>
+          <div class="info-item">
+            <strong id="t-lblEmail">Email</strong>
+            <span id="t-email" data-edit="email">contact@yourdomain.com</span>
+          </div>
+          <div class="info-item">
+            <strong id="t-lblPhone">Phone</strong>
+            <span id="t-phone" data-edit="phone">+91 98765 43210</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="live" class="glass-card card-pad">
+        <div class="section-header">
+          <div>
+            <h2 id="t-liveHeading">Live Data & Announcements</h2>
+            <p id="t-liveSub">Real-time updates & daily status</p>
+          </div>
+        </div>
+
+        <div class="feed-list">
+          <div class="feed-item">
+            <small id="t-feed1Tag" data-edit="feed1Tag">LIVE UPDATE • TODAY</small>
+            <div id="t-feed1Text" data-edit="feed1Text">Admissions & Digital Learning Portal is open for 2026–2027 academic batch.</div>
+          </div>
+          <div class="feed-item">
+            <small id="t-feed2Tag" data-edit="feed2Tag">SCHEDULE • ACADEMIC</small>
+            <div id="t-feed2Text" data-edit="feed2Text">Weekly live interactive Tamil & English workshop at 6:00 PM IST.</div>
+          </div>
+          <div class="feed-item">
+            <small id="t-feed3Tag" data-edit="feed3Tag">SYSTEM STATUS</small>
+            <div id="t-feed3Text" data-edit="feed3Text">All educational resources, PDFs, and student records are active and accessible.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATIONAL SYSTEM -->
+    <section id="education">
+      <div class="section-header">
+        <div>
+          <h2 id="t-eduHeading">Educational System</h2>
+          <p id="t-eduSub">Structured bilingual learning & live data modules</p>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="glass-card edu-card">
+          <div class="edu-icon">🎓</div>
+          <h3 id="t-edu1Title" data-edit="edu1Title">Smart Curriculum</h3>
+          <p id="t-edu1Desc" data-edit="edu1Desc">Structured digital lessons, study notes, and bilingual guides accessible anytime on mobile or desktop.</p>
+          <div class="stat-pill" id="t-edu1Stat" data-edit="edu1Stat">● 100% Bilingual Access</div>
+        </div>
+
+        <div class="glass-card edu-card">
+          <div class="edu-icon">📊</div>
+          <h3 id="t-edu2Title" data-edit="edu2Title">Live Academic Data</h3>
+          <p id="t-edu2Desc" data-edit="edu2Desc">Real-time attendance, exam timetables, and performance dashboards powered by Google Sheets integration.</p>
+          <div class="stat-pill" id="t-edu2Stat" data-edit="edu2Stat">● Real-Time Sync Ready</div>
+        </div>
+
+        <div class="glass-card edu-card">
+          <div class="edu-icon">🌐</div>
+          <h3 id="t-edu3Title" data-edit="edu3Title">Digital Resource Hub</h3>
+          <p id="t-edu3Desc" data-edit="edu3Desc">Direct access to e-books, video lectures, assignments, and certification tracking in one portal.</p>
+          <div class="stat-pill" id="t-edu3Stat" data-edit="edu3Stat">● 24/7 Cloud Platform</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="t-footer">© 2026 Digital Bilingual Portal • Built for High-Speed Access in Tamil & English</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // EASY MANUAL EDITING: Change your default English & Tamil text right here!
+    // =========================================================================
+    const DEFAULT_DATA = {
+      en: {
+        brand: "DIGITAL PORTAL",
+        navHome: "Home",
+        navPersonal: "Personal",
+        navEdu: "Education",
+        navLive: "Live Data",
+        badge: "✨ Ultra-HD Digital Platform",
+        heroTitle: "Welcome to Our Next-Gen Educational & Personal Portal",
+        heroSubtitle: "A high-speed, bilingual Tamil & English digital platform built for live educational updates, personal data management, and real-time digital tracking.",
+        clockLabel: "LIVE DIGITAL TIME & DATE",
+        liveBadge: "SYSTEM ONLINE • LIVE",
+        personalHeading: "Personal Profile",
+        personalSub: "Verified personal information & contact",
+        avatar: "SP",
+        profileName: "Your Name Here",
+        profileRole: "Educator & Digital Creator",
+        lblLocation: "Location",
+        location: "Tamil Nadu, India",
+        lblEmail: "Email",
+        email: "contact@yourdomain.com",
+        lblPhone: "Phone",
+        phone: "+91 98765 43210",
+        liveHeading: "Live Data & Announcements",
+        liveSub: "Real-time updates & daily status",
+        feed1Tag: "LIVE UPDATE • TODAY",
+        feed1Text: "Admissions & Digital Learning Portal is open for 2026–2027 academic batch.",
+        feed2Tag: "SCHEDULE • ACADEMIC",
+        feed2Text: "Weekly live interactive Tamil & English workshop at 6:00 PM IST.",
+        feed3Tag: "SYSTEM STATUS",
+        feed3Text: "All educational resources, PDFs, and student records are active and accessible.",
+        eduHeading: "Educational System",
+        eduSub: "Structured bilingual learning & live data modules",
+        edu1Title: "Smart Curriculum",
+        edu1Desc: "Structured digital lessons, study notes, and bilingual guides accessible anytime on mobile or desktop.",
+        edu1Stat: "● 100% Bilingual Access",
+        edu2Title: "Live Academic Data",
+        edu2Desc: "Real-time attendance, exam timetables, and performance dashboards powered by cloud spreadsheets.",
+        edu2Stat: "● Real-Time Sync Ready",
+        edu3Title: "Digital Resource Hub",
+        edu3Desc: "Direct access to e-books, video lectures, assignments, and certification tracking in one portal.",
+        edu3Stat: "● 24/7 Cloud Platform",
+        footer: "© 2026 Digital Bilingual Portal • Built for High-Speed Access in Tamil & English"
+      },
+      ta: {
+        brand: "டிஜிட்டல் தளம்",
+        navHome: "முகப்பு",
+        navPersonal: "தனிப்பட்ட விவரம்",
+        navEdu: "கல்வி அமைப்பு",
+        navLive: "நேரடி தகவல்",
+        badge: "✨ அதிநவீன 8K டிஜிட்டல் தளம்",
+        heroTitle: "நவீன கல்வி மற்றும் தனிப்பட்ட டிஜிட்டல் இணையதளத்திற்கு வரவேற்கிறோம்",
+        heroSubtitle: "தமிழ் மற்றும் ஆங்கிலத்தில் நேரடி கல்வித் தகவல்கள், தனிப்பட்ட விவரங்கள் மற்றும் நேரடி டிஜிட்டல் நேரத்துடன் வடிவமைக்கப்பட்ட உயர்தர இணையதளம்.",
+        clockLabel: "நேரடி டிஜிட்டல் நேரம் & தேதி",
+        liveBadge: "தளம் செயல்பாட்டில் • நேரலை",
+        personalHeading: "தனிப்பட்ட விவரங்கள்",
+        personalSub: "சரிபார்க்கப்பட்ட சுயவிவரம் மற்றும் தொடர்பு",
+        avatar: "SP",
+        profileName: "உங்கள் பெயர் இங்கே",
+        profileRole: "கல்வியாளர் & டிஜிட்டல் வடிவமைப்பாளர்",
+        lblLocation: "இடம்",
+        location: "தமிழ்நாடு, இந்தியா",
+        lblEmail: "மின்னஞ்சல்",
+        email: "contact@yourdomain.com",
+        lblPhone: "தொலைபேசி",
+        phone: "+91 98765 43210",
+        liveHeading: "நேரடி தகவல்கள் & அறிவிப்புகள்",
+        liveSub: "உடனடி செய்திகள் மற்றும் அன்றாட நிலை",
+        feed1Tag: "நேரடி அறிவிப்பு • இன்று",
+        feed1Text: "2026–2027 கல்வியாண்டிற்கான டிஜிட்டல் கற்றல் மற்றும் மாணவர் சேர்க்கை தொடங்கியுள்ளது.",
+        feed2Tag: "நேர அட்டவணை • கல்வி",
+        feed2Text: "வாராந்திர தமிழ் & ஆங்கில நேரடி பயிற்சி வகுப்பு மாலை 6:00 மணிக்கு நடைபெறும்.",
+        feed3Tag: "தளத்தின் நிலை",
+        feed3Text: "அனைத்து கல்வி வளங்கள், குறிப்புகள் மற்றும் மாணவர் பதிவுகள் உடனடியாக அணுகக்கூடிய நிலையில் உள்ளன.",
+        eduHeading: "கல்வி அமைப்பு",
+        eduSub: "தமிழ் & ஆங்கில வழிக் கற்றல் மற்றும் நேரடித் தரவுப் பிரிவுகள்",
+        edu1Title: "நவீன பாடத்திட்டம்",
+        edu1Desc: "மொபைல் மற்றும் கணினியில் எப்போது வேண்டுமானாலும் அணுகக்கூடிய டிஜிட்டல் பாடங்கள் மற்றும் கற்றல் குறிப்புகள்.",
+        edu1Stat: "● 100% இருமொழி வசதி",
+        edu2Title: "நேரடி கல்வித் தரவு",
+        edu2Desc: "மாணவர் வருகைப் பதிவு, தேர்வு அட்டவணை மற்றும் மதிப்பெண் விவரங்களை நேரடியாக அறியும் வசதி.",
+        edu2Stat: "● நேரடி ஒத்திசைவு வசதி",
+        edu3Title: "டிஜிட்டல் வள மையம்",
+        edu3Desc: "மின்-புத்தகங்கள், காணொளிப் பாடங்கள், பயிற்சிகள் மற்றும் சான்றிதழ்களை ஒரே இடத்தில் பெறும் தளம்.",
+        edu3Stat: "● 24/7 கிளவுட் தளம்",
+        footer: "© 2026 தமிழ் & ஆங்கில டிஜிட்டல் தளம் • அதிவேக அணுகலுக்காக உருவாக்கப்பட்டது"
+      }
+    };
+
+    const TA_DAYS = ["ஞாயிறு", "திங்கள்", "செவ்வாய்", "புதன்", "வியாழன்", "வெள்ளி", "சனி"];
+    const TA_MONTHS = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"];
+    const EN_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    let currentLang = "en";
+    let editMode = false;
+
+    function getSavedOverrides(lang) {
+      try {
+        return JSON.parse(localStorage.getItem("siteOverrides_" + lang) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function applyContent() {
+      const base = DEFAULT_DATA[currentLang];
+      const saved = getSavedOverrides(currentLang);
+      const merged = { ...base, ...saved };
+
+      for (const [key, value] of Object.entries(merged)) {
+        const el = document.getElementById("t-" + key);
+        if (el) el.textContent = value;
+      }
+
+      document.getElementById("langBtn").textContent = currentLang === "en" ? "தமிழ்" : "English";
+      document.documentElement.lang = currentLang;
+      updateClock();
+    }
+
+    function toggleLanguage() {
+      if (editMode) saveCurrentEdits();
+      currentLang = currentLang === "en" ? "ta" : "en";
+      applyContent();
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      document.body.classList.toggle("edit-mode", editMode);
+      const editables = document.querySelectorAll("[data-edit]");
+      editables.forEach(el => {
+        el.contentEditable = editMode ? "true" : "false";
+      });
+
+      const editBtn = document.getElementById("editBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      if (editMode) {
+        editBtn.textContent = "💾 Save";
+        resetBtn.style.display = "inline-block";
+      } else {
+        saveCurrentEdits();
+        editBtn.textContent = "✏️ Edit";
+        resetBtn.style.display = "none";
+      }
+    }
+
+    function saveCurrentEdits() {
+      const overrides = getSavedOverrides(currentLang);
+      document.querySelectorAll("[data-edit]").forEach(el => {
+        const key = el.getAttribute("data-edit");
+        overrides[key] = el.textContent.trim();
+      });
+      localStorage.setItem("siteOverrides_" + currentLang, JSON.stringify(overrides));
+    }
+
+    function resetEdits() {
+      localStorage.removeItem("siteOverrides_" + currentLang);
+      applyContent();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12;
+      const timeStr = `${String(hours).padStart(2, "0")}:${minutes}:${seconds} ${ampm}`;
+      document.getElementById("liveClock").textContent = timeStr;
+
+      const dayIdx = now.getDay();
+      const monthIdx = now.getMonth();
+      const dateNum = now.getDate();
+      const year = now.getFullYear();
+
+      if (currentLang === "ta") {
+        document.getElementById("liveDate").textContent =
+          `${TA_DAYS[dayIdx]}, ${TA_MONTHS[monthIdx]} ${dateNum}, ${year}`;
+      } else {
+        document.getElementById("liveDate").textContent =
+          `${EN_DAYS[dayIdx]}, ${EN_MONTHS[monthIdx]} ${dateNum}, ${year}`;
+      }
+    }
+
+    applyContent();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
